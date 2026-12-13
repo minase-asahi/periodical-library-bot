@@ -1,0 +1,50 @@
+[
+  {
+    "id": "economist",
+    "name": "The Economist",
+    "zh": "经济学人",
+    "aliases": ["Economist", "经济学人周刊", "經濟學人"],
+    "slogan": "Understand the world.",
+    "official_url": "https://www.economist.com/",
+    "directory": "01_economist",
+    "frequency": "weekly",
+    "folder_prefix": "te_",
+    "file_prefix": "TheEconomist."
+  },
+  {
+    "id": "new_yorker",
+    "name": "The New Yorker",
+    "zh": "纽约客",
+    "aliases": ["New Yorker", "NewYorker", "紐約客"],
+    "slogan": "Stories beyond the headlines.",
+    "official_url": "https://www.newyorker.com/",
+    "directory": "02_new_yorker",
+    "frequency": "weekly",
+    "folder_prefix": "",
+    "file_prefix": "new_yorker."
+  },
+  {
+    "id": "atlantic",
+    "name": "The Atlantic",
+    "zh": "大西洋月刊",
+    "aliases": ["Atlantic", "大西洋"],
+    "slogan": "Ideas that shape our world.",
+    "official_url": "https://www.theatlantic.com/",
+    "directory": "04_atlantic",
+    "frequency": "monthly",
+    "folder_prefix": "",
+    "file_prefix": "Atlantic_"
+  },
+  {
+    "id": "wired",
+    "name": "WIRED",
+    "zh": "连线",
+    "aliases": ["连线杂志", "連線"],
+    "slogan": "Explore the future.",
+    "official_url": "https://www.wired.com/",
+    "directory": "05_wired",
+    "frequency": "monthly",
+    "folder_prefix": "",
+    "file_prefix": "wired_"
+  }
+]

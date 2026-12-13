@@ -1,0 +1,49 @@
+# Optional example for an isolated test repository. Production uses Cloudflare Workers.
+name: V2 metadata index
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '11 2 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: v2-index
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -r requirements.txt coverage
+      - run: python -m coverage run --source=monitor,scripts,sources -m unittest discover -s tests
+      - run: python -m coverage report --fail-under=80
+      - run: node --test --experimental-test-coverage --test-coverage-include='**/src/*.mjs' --test-coverage-lines=80 worker/tests/*.test.mjs
+  index:
+    if: vars.V2_INDEX_ENABLED == 'yes' && github.ref_name == github.event.repository.default_branch
+    needs: test
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m scripts.update_index
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git add -- data/index.json
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "chore: update V2 catalog"
+            git push
+          fi
