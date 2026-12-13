@@ -1,0 +1,29 @@
+name = "periodical-library"
+main = "src/index.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+DEPLOYMENT = "production"
+BOT_USERNAME = "Economist_push_bot"
+CHANNEL_ID = "REPLACE_WITH_NUMERIC_CHANNEL_ID"
+CHANNEL_LINK_ORIGIN = "https://periodical-library.zixiangshen15.workers.dev"
+PERSONAL_READING = "enabled"
+READER_LINKS = "enabled"
+DIRECT_SCAN = "enabled"
+CHANNEL_WEEKLY = "disabled"
+
+[triggers]
+crons = ["17 16 * * *", "11 2 * * *", "0-20,30,40,50 10,11 * * SUN"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "periodical-library"
+database_id = "REPLACE_WITH_PRODUCTION_D1_UUID"
+migrations_dir = "migrations"
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "702"
+simple = { limit = 30, period = 60 }

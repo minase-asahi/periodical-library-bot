@@ -1,0 +1,24 @@
+name = "periodical-library-test"
+main = "src/index.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+BOT_USERNAME = "PeriodicalLibraryTest_bot"
+DIRECT_SCAN = "enabled"
+CHANNEL_WEEKLY = "disabled"
+
+[triggers]
+crons = ["17 16 * * *", "11 2 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "periodical-library-test"
+database_id = "REPLACE_WITH_TEST_D1_UUID"
+migrations_dir = "migrations"
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "701"
+simple = { limit = 30, period = 60 }

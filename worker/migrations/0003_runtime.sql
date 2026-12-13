@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS processed(id TEXT PRIMARY KEY, created INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS processed_age ON processed(created);
+CREATE TABLE IF NOT EXISTS catalog_snapshot(id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL);

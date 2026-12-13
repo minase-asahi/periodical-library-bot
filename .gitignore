@@ -1,3 +1,11 @@
 __pycache__/
 *.pyc
 tmp/
+.dev.vars*
+.env*
+.wrangler/
+node_modules/
+.coverage*
+*.sqlite*
+wrangler.local.toml
+wrangler.production.local.toml
