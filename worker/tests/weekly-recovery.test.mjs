@@ -44,7 +44,7 @@ function fixture(t,{extra=[],verify}={}){
   }
   const env={DB,github,transport,DEPLOYMENT:'production',DIRECT_SCAN:'enabled',CHANNEL_WEEKLY:'enabled',
     BOT_TOKEN:crypto.randomUUID(),BOT_USERNAME:'Economist_push_bot',CHANNEL_ID:String(chat.id),ADMIN_USER_ID:'42',
-    CHANNEL_LINK_ORIGIN:'https://periodical-library.zixiangshen15.workers.dev',coverLoader:async()=>null}
+    PRODUCTION_LINK_ORIGIN:'https://production.example.test',CHANNEL_LINK_ORIGIN:'https://production.example.test',coverLoader:async()=>null}
   return {env,posted}
 }
 async function bind(env){

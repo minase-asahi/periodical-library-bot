@@ -6,7 +6,7 @@ import {database} from './db.mjs'
 import catalog from '../../data/index.json' with {type:'json'}
 import magazines from '../../config/magazines.json' with {type:'json'}
 
-const origin='https://periodical-library.zixiangshen15.workers.dev'
+const origin='https://production.example.test'
 const raw='https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/'+catalog.source_sha+'/'
 const sample=[
   'economist_2026-11-28','economist_2026-12-05','economist_2026-12-12',
@@ -23,7 +23,7 @@ function setup(t){
   t.mock.method(globalThis,'fetch',async()=>{throw Error('unexpected external request')})
   const calls=[]
   const env={DB,DEPLOYMENT:'production',BOT_USERNAME:'Economist_push_bot',CHANNEL_ID:'-1001234567890',
-    CHANNEL_LINK_ORIGIN:origin,PERSONAL_READING:'enabled',READER_LINKS:'enabled',ADMIN_USER_ID:'42',
+    PRODUCTION_LINK_ORIGIN:origin,CHANNEL_LINK_ORIGIN:origin,PERSONAL_READING:'enabled',READER_LINKS:'enabled',ADMIN_USER_ID:'42',
     BOT_TOKEN:crypto.randomUUID(),WEBHOOK_SECRET:crypto.randomUUID(),ANALYTICS_HMAC_SECRET:crypto.randomUUID(),
     sourceFetch:async()=>new Response(null,{status:404}),
     transport:async (url,opts)=>{

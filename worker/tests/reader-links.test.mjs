@@ -5,9 +5,9 @@ import {readerAssets,redirect} from '../src/links.mjs'
 import worker from '../src/index.mjs'
 import {database} from './db.mjs'
 
-const origin='https://periodical-library.zixiangshen15.workers.dev'
+const origin='https://production.example.test'
 const settings={DEPLOYMENT:'production',BOT_USERNAME:'Economist_push_bot',CHANNEL_ID:'-1001234567890',
-  CHANNEL_LINK_ORIGIN:origin,READER_LINKS:'enabled',ANALYTICS_HMAC_SECRET:crypto.randomUUID()}
+  PRODUCTION_LINK_ORIGIN:origin,CHANNEL_LINK_ORIGIN:origin,READER_LINKS:'enabled',ANALYTICS_HMAC_SECRET:crypto.randomUUID()}
 const item=catalog.issues.find(i=>i.issue_id==='economist_2026-11-28')
 const assets=(issue=item,env=settings,sha=catalog.source_sha)=>readerAssets(env,issue,sha)
 const replace=(field,value)=>({...item,assets:{...item.assets,pdf:{...item.assets.pdf,[field]:value}}})
@@ -27,7 +27,7 @@ test('every indexed format gets a matching reader link and size, independent of 
 
 test('reader mode requires a production opt-in, valid signing key and vetted catalog assets',async()=>{
   for(const override of [{READER_LINKS:'disabled'},{DEPLOYMENT:'test'},{ANALYTICS_HMAC_SECRET:undefined},
-    {ANALYTICS_HMAC_SECRET:'short'},{CHANNEL_LINK_ORIGIN:'https://example.org'}]){
+    {ANALYTICS_HMAC_SECRET:'short'},{CHANNEL_LINK_ORIGIN:'https://example.org'},{PRODUCTION_LINK_ORIGIN:undefined}]){
     assert.deepEqual(await assets(item,{...settings,...override}),{})
   }
   assert.deepEqual(await assets(item,settings,'main'),{})

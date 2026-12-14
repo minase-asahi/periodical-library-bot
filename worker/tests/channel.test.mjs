@@ -62,7 +62,7 @@ test('failed pin retries without sending another post',async()=>{
 })
 
 const production={DEPLOYMENT:'production',BOT_USERNAME:'Economist_push_bot',CHANNEL_ID:String(chat.id),
-  CHANNEL_LINK_ORIGIN:'https://periodical-library.zixiangshen15.workers.dev'}
+  PRODUCTION_LINK_ORIGIN:'https://production.example.test',CHANNEL_LINK_ORIGIN:'https://production.example.test'}
 function configured(t,overrides={}){
   const {env:base,calls}=fixture({getMe:{id:55,username:production.BOT_USERNAME},
     getChat:{...chat,title:'经济学人每周更新',username:'the_econimist_weekly'},...overrides})

@@ -62,7 +62,7 @@ async function pinned(t,settings={}){
 }
 test('production migration excludes exactly the two requested issues from its baseline',async t=>{
   const {live,sends}=await pinned(t,{DEPLOYMENT:'production',BOT_USERNAME:'Economist_push_bot',
-    CHANNEL_ID:'-1001234567890',CHANNEL_LINK_ORIGIN:'https://periodical-library.zixiangshen15.workers.dev'})
+    CHANNEL_ID:'-1001234567890',PRODUCTION_LINK_ORIGIN:'https://production.example.test',CHANNEL_LINK_ORIGIN:'https://production.example.test'})
   const production={...live,github:async()=>{
     const remote=await (await live.github()).json()
     return Response.json({...remote,tree:remote.tree.slice(0,-2)})

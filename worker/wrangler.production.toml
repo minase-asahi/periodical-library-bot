@@ -8,7 +8,9 @@ preview_urls = false
 DEPLOYMENT = "production"
 BOT_USERNAME = "Economist_push_bot"
 CHANNEL_ID = "REPLACE_WITH_NUMERIC_CHANNEL_ID"
-CHANNEL_LINK_ORIGIN = "https://periodical-library.zixiangshen15.workers.dev"
+# Fill both origins with the verified production HTTPS origin in the ignored local config.
+PRODUCTION_LINK_ORIGIN = "REPLACE_WITH_PRODUCTION_HTTPS_ORIGIN"
+CHANNEL_LINK_ORIGIN = "REPLACE_WITH_PRODUCTION_HTTPS_ORIGIN"
 PERSONAL_READING = "enabled"
 READER_LINKS = "enabled"
 DIRECT_SCAN = "enabled"

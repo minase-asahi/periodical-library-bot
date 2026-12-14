@@ -4,7 +4,7 @@
 
 正式入口为 [外刊图书馆](https://t.me/Economist_push_bot)，频道为 [外刊图书馆 每周更新](https://t.me/the_econimist_weekly)。保留原 Bot 用户名，显示名独立设置。正式 Worker 和数据库均名为 `periodical-library`，测试环境使用 `-test` 后缀，两边不可共享数据库、Bot 或回执。正式库中 `test_channel` 和 `test_digest` 是沿用的表名。
 
-1. 从 `worker/wrangler.production.toml` 复制出被 Git 忽略的 `worker/wrangler.production.local.toml`，仅填写正式数据库 UUID 和已通过 Telegram 验证的数字频道 ID。下文所有正式 Wrangler 命令均显式指定 `--config worker/wrangler.production.local.toml`，默认模板是测试环境。
+1. 从 `worker/wrangler.production.toml` 复制出被 Git 忽略的 `worker/wrangler.production.local.toml`，填写正式数据库 UUID、已通过 Telegram 验证的数字频道 ID，并将 `PRODUCTION_LINK_ORIGIN` 与 `CHANNEL_LINK_ORIGIN` 同时设置为从 Cloudflare 控制台核实的现有正式 HTTPS 源地址（不含路径和末尾斜杠）。两项必须完全一致；占位值会拒绝运行。旧本机配置在下次部署前也须补填 `PRODUCTION_LINK_ORIGIN`。真实域名只保留在已忽略的本机配置中，不提交 Git。下文所有正式 Wrangler 命令均显式指定 `--config worker/wrangler.production.local.toml`，默认模板是测试环境。
 2. 先执行 `wrangler d1 migrations apply periodical-library --remote --config worker/wrangler.production.local.toml`，在关闭周报的状态下部署。用 Worker Secrets 配置 BOT_TOKEN、ADMIN_USER_ID、WEBHOOK_SECRET、ANALYTICS_HMAC_SECRET 和 GITHUB_READ_TOKEN。管理员绑定频道创建者的数字账号。公开目录只读令牌到期前更新使用该令牌的 Worker 密钥，不写入仓库。
 3. 核验原机器人身份、正式频道用户名、发布及编辑权限。检查旧任务没有运行并停用 GitHub Actions 的 monitor.yml。将 Telegram Webhook 指向正式 Worker 的 /webhook，设置匹配的 secret_token。通过管理面板刷新索引，绑定并静默置顶导航，核对 Telegram 和 D1 回执。已置顶时不要再发。
 4. 正式基线 `config/production-baseline.json` 含 170 期，排除了切换时需要推送的两期。已发送期次由正式库回执去重。上线后不得用最新索引覆盖基线。核实后只在正式本机配置开启 CHANNEL_WEEKLY 并重新部署。
@@ -27,10 +27,14 @@
 
 `/r/` 链接按期次和格式签名，可转发。打开时重新核对当前索引、文件路径和禁用状态，再跳转到与频道相同的 GitHub 原文件。线上快照缺失或读取失败时仅保留基础检索。频道 `/d/` 链接仍需发送回执。关闭 `READER_LINKS` 并重新部署会停止生成私聊链接，并让已发出的私聊跳转失效。更换 `ANALYTICS_HMAC_SECRET` 也会使旧签名失效。读者需重新打开该期获取新卡片。
 
+### 域名变更与回滚
+
+修改公开模板不改变已部署的 Worker。未验证新域名和旧链接兼容性前，沿用现有正式源地址，不修改 Telegram Webhook。生产校验与下载入口仍只接受配置中的精确源地址。若需迁移域名，应另行验证新 HTTPS 入口、旧 `/r/` 与 `/d/` 链接的兼容方案以及 Webhook；保留 D1、签名密钥和回执。切换失败时恢复原域名的两项本机配置、Worker 版本及原 Webhook，不重置数据库或签名密钥。不得仅替换公开模板中的域名并直接部署。
+
 ## 测试环境
 
 1. 在仓库根目录运行 [离线测试](../README.md#本地测试)，使用 Wrangler 4 登录并确认账户。测试模板绑定 `PeriodicalLibraryTest_bot`，只定时查新和清理。其他实例需同步调整身份校验，勿复用正式 Bot、频道或密钥。
-2. 准备独立 D1 `periodical-library-test`，将 `worker/wrangler.toml` 复制为已忽略的 `worker/wrangler.local.toml` 并填写测试数据库 UUID。获得测试部署授权后依次执行以下命令。
+2. 准备独立 D1 `periodical-library-test`，将 `worker/wrangler.toml` 复制为已忽略的 `worker/wrangler.local.toml` 并填写测试数据库 UUID。若启用测试下载链接，额外填入已核实的正式 `PRODUCTION_LINK_ORIGIN` 和不同的测试 `CHANNEL_LINK_ORIGIN`；未配置下载链接时无需填域名。获得测试部署授权后依次执行以下命令。
 
 ```sh
 wrangler deploy --config worker/wrangler.local.toml --dry-run

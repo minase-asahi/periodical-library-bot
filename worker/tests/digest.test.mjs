@@ -9,7 +9,7 @@ import {report} from '../src/analytics.mjs'
 const now = Date.UTC(2026,11,20,11,7)
 test('posted issue links redirect to validated GitHub assets and record aggregate GETs only',async t=>{
   const {env,posts}=await fixture(t)
-  const live={...env,CHANNEL_LINK_ORIGIN:'https://example.test',ANALYTICS_HMAC_SECRET:crypto.randomUUID()}
+  const live={...env,PRODUCTION_LINK_ORIGIN:'https://production.example.test',CHANNEL_LINK_ORIGIN:'https://example.test',ANALYTICS_HMAC_SECRET:crypto.randomUUID()}
   const row=baseline.issues.find(i=>i.formats.includes('pdf'))
   const history={issues:baseline.issues.filter(i=>i!==row)}
   await digest(live,baseline,history,now)
@@ -147,7 +147,7 @@ test('uncertain outcome blocks later sends, explicit refusal can be retried',asy
 })
 test('production digest only posts to the configured public channel using the production bot',async t=>{
   const prod={DEPLOYMENT:'production',BOT_USERNAME:'Economist_push_bot',CHANNEL_ID:String(chat.id),
-    CHANNEL_LINK_ORIGIN:'https://periodical-library.zixiangshen15.workers.dev'}
+    PRODUCTION_LINK_ORIGIN:'https://production.example.test',CHANNEL_LINK_ORIGIN:'https://production.example.test'}
   const config={getMe:{id:7,username:prod.BOT_USERNAME},getChat:{...chat,username:'the_econimist_weekly'}}
   const {env,calls,posts}=await fixture(t,config)
   await digest({...env,...prod,CHANNEL_ID:'-1009999999999'},index,baseline,now)
@@ -171,7 +171,7 @@ test('production digest only posts to the configured public channel using the pr
 
 async function productionFixture(t,overrides={}){
   const deployment={DEPLOYMENT:'production',BOT_USERNAME:'Economist_push_bot',CHANNEL_ID:String(chat.id),
-    CHANNEL_LINK_ORIGIN:'https://periodical-library.zixiangshen15.workers.dev'}
+    PRODUCTION_LINK_ORIGIN:'https://production.example.test',CHANNEL_LINK_ORIGIN:'https://production.example.test'}
   const {env,posts,calls}=await fixture(t,{
     getMe:{id:7,username:deployment.BOT_USERNAME},getChat:{...chat,username:'the_econimist_weekly'},...overrides})
   const sent=()=>env.DB.prepare('SELECT week,issues FROM test_digest ORDER BY week').all().results

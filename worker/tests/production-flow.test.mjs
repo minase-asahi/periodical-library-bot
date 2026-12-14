@@ -9,19 +9,19 @@ import worker from '../src/index.mjs'
 import catalog from '../../data/index.json' with {type:'json'}
 import magazines from '../../config/magazines.json' with {type:'json'}
 
-const origin='https://periodical-library.zixiangshen15.workers.dev'
+const origin='https://production.example.test'
 const channel='-1001234567890'
 const issue=catalog.issues.find(row=>row.assets?.epub)
 const invalid=[
   {DEPLOYMENT:'test'},{DEPLOYMENT:undefined},{BOT_USERNAME:'PeriodicalLibraryTest_bot'},
-  {CHANNEL_ID:'123'},{CHANNEL_LINK_ORIGIN:'https://example.test'},
+  {CHANNEL_ID:'123'},{CHANNEL_LINK_ORIGIN:'https://example.test'},{PRODUCTION_LINK_ORIGIN:undefined},
 ]
 function fixture(t){
   const calls=[]
   const DB=database()
   t.after(()=>DB.close())
   const me='Economist_push_bot'
-  const env={DB,DEPLOYMENT:'production',BOT_USERNAME:me,CHANNEL_LINK_ORIGIN:origin,CHANNEL_ID:channel,
+  const env={DB,DEPLOYMENT:'production',BOT_USERNAME:me,PRODUCTION_LINK_ORIGIN:origin,CHANNEL_LINK_ORIGIN:origin,CHANNEL_ID:channel,
     BOT_TOKEN:crypto.randomUUID(),ADMIN_USER_ID:'42',WEBHOOK_SECRET:crypto.randomUUID(),
     PERSONAL_READING:'enabled',ANALYTICS_HMAC_SECRET:crypto.randomUUID(),
     sourceFetch:async()=>new Response(null,{status:404}),
