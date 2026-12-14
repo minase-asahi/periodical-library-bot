@@ -7,7 +7,7 @@ Product Requirements Document
 - 版本：V2.0
 - 日期：2026-12-12
 - 状态：产品需求已确认，待开发
-- 原始仓库：https://github.com/zixiangshen15-spec/economist-telegram-bot
+- 项目仓库：https://github.com/minase-asahi/periodical-library-bot
 
 ## 1. 项目背景
 
