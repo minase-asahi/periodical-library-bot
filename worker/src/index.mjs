@@ -12,7 +12,7 @@ import {record,report,cleanup} from './analytics.mjs'
 import {authorize,readUpdate,parseUpdate,claim} from './security.mjs'
 import {telegram,access,messenger,deliver} from './telegram.mjs'
 
-const repo='zixiangshen15-spec/economist-telegram-bot'
+const repo='minase-asahi/periodical-library-bot'
 const response = status => new Response(null,{status})
 async function snapshot(env,strict=false) {
   if (!env.INDEX_REF && !direct(env)) return bundled
